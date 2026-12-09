@@ -1,69 +1,186 @@
 import Image from "next/image";
+import bladeSide from "@/assets/blade-side.jpg";
+import bladeBoth from "@/assets/blade-both.jpg";
+import Link from "next/link";
+import CtaBand from "@/components/CtaBand";
+import RangeRuler from "@/components/RangeRuler";
+import Ridge from "@/components/Ridge";
+import { sectors } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      {/* Hero */}
+      <section className="wrap pt-[clamp(2rem,5vw,4.5rem)]">
+        <h1 className="display display-xl">Ride the power of the Himalayas</h1>
+
+        <div className="mt-8 grid items-end gap-x-10 gap-y-6 lg:grid-cols-12">
+          <p className="lede text-slate lg:col-span-6">
+            Yeti EV brings reliable electric two-wheelers and scalable fleet
+            solutions to Nepal&apos;s fast-moving delivery, ride-hailing,
+            courier, food, parcel and ecommerce ecosystem.
+          </p>
+          <div className="flex flex-wrap gap-3 lg:col-span-6 lg:justify-end">
+            <Link href="/yeti-blade" className="btn btn-primary">
+              Explore Yeti Blade
+            </Link>
+            <Link href="/fleet" className="btn btn-outline">
+              Partner with our fleet
+            </Link>
+          </div>
+        </div>
+
+        <div className="studio mt-[clamp(2rem,4vw,3.5rem)]">
+          <Image
+            src={bladeBoth}
+            alt="Yeti Blade electric scooter in white with blue accents, front and side views"
+            width={1672}
+            height={941}
+            priority
+            sizes="(min-width: 1312px) 1216px, 94vw"
+            className="h-auto w-full"
+          />
+        </div>
+
+        <div className="mt-8">
+          <RangeRuler />
+        </div>
+      </section>
+
+      {/* What we are building */}
+      <section className="wrap grid gap-x-10 gap-y-8 py-[clamp(4.5rem,10vw,9rem)] lg:grid-cols-12">
+        <h2 className="display display-lg lg:col-span-6">
+          Building the backbone of last-mile mobility
+        </h2>
+        <div className="space-y-5 text-slate lg:col-span-5 lg:col-start-8 lg:pt-2">
+          <p>
+            Yeti Mobility is building a new electric mobility platform for Nepal
+            and beyond. Under the Yeti EV brand, we provide modern two-wheeler
+            electric vehicles designed for everyday riders, businesses and
+            high-utilization fleet operations.
+          </p>
+          <p>
+            Our first model, Yeti Blade, is built for performance, practicality
+            and dependable urban movement. Alongside EV distribution, Yeti
+            Mobility also operates as a fleet and logistics mobility partner.
+          </p>
+          <p className="text-lg font-semibold leading-snug text-ink">
+            We are not just selling EVs. We are building the backbone for
+            cleaner, smarter and more efficient last-mile mobility.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* The vehicle */}
+      <section className="wrap grid items-center gap-x-10 gap-y-10 pb-[clamp(6rem,14vw,12rem)] lg:grid-cols-12">
+        <div className="studio lg:col-span-6">
+          <Image
+            src={bladeSide}
+            alt="Yeti Blade, side view"
+            width={1157}
+            height={941}
+            sizes="(min-width: 1024px) 600px, 94vw"
+            className="h-auto w-full"
+          />
         </div>
-      </main>
-    </div>
+        <div className="lg:col-span-5 lg:col-start-8">
+          <h2 className="display display-lg">Powerful EVs for everyday roads</h2>
+          <p className="lede mt-6 text-slate">
+            Modern electric two-wheelers built for city rides and daily
+            operations, with local branding, support and fleet readiness.
+          </p>
+          <ul className="rule-list mt-8">
+            {[
+              ["Built for tough city conditions", "Traffic, weather and roads as they really are."],
+              ["Significantly lower running costs", "Charge it instead of fuelling it."],
+              ["Designed for high utilization", "Practical for riders and for businesses."],
+            ].map(([title, text]) => (
+              <li key={title} className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+                <span className="font-semibold">{title}</span>
+                <span className="text-slate">{text}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/yeti-blade" className="btn btn-outline mt-4">
+            Discover Yeti Blade
+          </Link>
+        </div>
+      </section>
+
+      {/* Fleet */}
+      <section className="on-ink relative">
+        <Ridge className="text-ink" />
+        <div className="wrap py-[clamp(4rem,8vw,7rem)]">
+          <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12">
+            <h2 className="display display-lg lg:col-span-7">
+              Fleet power for the last-mile economy
+            </h2>
+            <div className="lg:col-span-4 lg:col-start-9 lg:pt-2">
+              <p className="lede text-snow/75">
+                We provide fully managed electric fleets for companies that move
+                fast.
+              </p>
+              <Link href="/fleet" className="btn btn-primary mt-6">
+                Explore fleet solutions
+              </Link>
+            </div>
+          </div>
+
+          <ul className="display mt-14 flex flex-wrap gap-x-[0.6em] gap-y-2 text-[clamp(1.625rem,3.6vw,3rem)] leading-none">
+            {sectors.map((s, i) => (
+              <li key={s} className={i % 2 ? "text-sky" : "text-snow"}>
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Roads we know */}
+      <section className="bg-ice">
+        <div className="wrap grid gap-x-10 gap-y-8 py-[clamp(4.5rem,10vw,9rem)] lg:grid-cols-12">
+          <h2 className="display display-lg lg:col-span-6">
+            Built for the roads we know
+          </h2>
+          <div className="lg:col-span-5 lg:col-start-8 lg:pt-2">
+            <p className="lede text-slate">
+              Nepal needs mobility solutions that are not copied blindly from
+              other markets. Our roads, riders, traffic, weather and business
+              needs are different.
+            </p>
+            <p className="mt-8 border-l-4 border-marigold pl-5 text-lg font-semibold leading-snug">
+              Our promise: reliable EVs. Practical fleet solutions. Cleaner
+              movement. Stronger businesses.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Sustainability */}
+      <section className="wrap pt-[clamp(4.5rem,10vw,9rem)]">
+        <h2 className="display display-xl text-blue">
+          Cleaner roads.
+          <br />
+          Smarter movement.
+          <br />
+          Better economics.
+        </h2>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
+          <p className="lede text-slate">
+            Every electric ride creates a quieter, cleaner and more efficient
+            city.
+          </p>
+          <Link href="/sustainability" className="btn btn-outline">
+            Read our vision
+          </Link>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Ready to move electric?"
+        text="Tell us whether you ride, run a business or operate a fleet. We will take it from there."
+        primary={{ href: "/contact", label: "Talk to our team" }}
+      />
+    </>
   );
 }
